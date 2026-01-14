@@ -1,0 +1,114 @@
+
+#Zookeeper start
+
+.\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
+
+#kafka server start
+
+.\bin\windows\kafka-server-start.bat .\config\server.properties
+
+#create topic
+
+.\bin\windows\kafka-topics.bat --bootstrap-server localhost:9092 --create --topic narendratechno-topic --partitions 3 --replication-factor 1
+
+list of topics
+
+.\bin\windows\kafka-topics.bat --bootstrap-server localhost:9092 --list
+
+describe topic
+
+.\bin\windows\kafka-topics.bat --bootstrap-server localhost:9092 --describe --topic  narendratechno-topic
+
+producer 
+
+.\bin\windows\kafka-console-producer.bat --bootstrap-server localhost:9092 --topic batch-topic
+.\bin\windows\kafka-console-producer.bat --bootstrap-server localhost:9092 --topic order-topic --property parse.key=true --property key.separator=:
+
+------------------------------------||DOCKER||-----------------------------------------------------------------------
+
+docker exec -it kafka kafka-topics --bootstrap-server localhost:9092 --create --topic docker-topic --partitions 3 --replication-factor 1
+
+
+docker exec -it kafka /opt/kafka/bin/kafka-topics.bat \
+  --bootstrap-server localhost:9092 \
+  --create \
+  --topic docker-topic \
+  --partitions 3 \
+  --replication-factor 1
+
+
+# read csv data by kafka
+.\bin\windows\kafka-console-producer.bat --bootstrap-server localhost:9092 --topic order-topic < C:\Users\varan\Downloads\order_service.csv
+
+consumer
+
+.\bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic order-topic --from-beginning
+
+zookeeper port = 2181
+kafka port = 9092
+"C:\Users\varan\Desktop\users_1000.csv"
+
+
+docker:
+docker compose up -d
+docker logs -f kafka
+Kafka Server started
+
+//create
+
+docker exec -it kafka_service /opt/kafka/bin/kafka-topics.sh ^
+ --bootstrap-server localhost:9092 ^
+ --create ^
+ --topic KAFKA-SPRING ^
+ --partitions 5 ^
+ --replication-factor 1
+
+//verify
+
+docker exec -it kafka_service /opt/kafka/bin/kafka-topics.sh ^
+ --bootstrap-server localhost:9092 ^
+ --list
+
+
+//verify topics
+
+docker exec -it kafka_service /opt/kafka/bin/kafka-topics.sh ^
+ --bootstrap-server localhost:9092 ^
+ --describe ^
+ --topic KAFKA-SPRING
+
+//producer
+
+docker exec -it kafka_service /opt/kafka/bin/kafka-console-producer.sh ^
+ --bootstrap-server localhost:9092 ^
+ --topic kafkaUsingSpring-new
+
+//consumer
+
+docker exec -it kafka_service /opt/kafka/bin/kafka-console-consumer.sh ^
+ --bootstrap-server localhost:9092 ^
+ --topic orders-topic ^
+ --from-beginning
+
+docker exec -i kafka_service /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 --topic docker-topic < "C:\Users\varan\Downloads\order_service.csv"
+
+5372060008481114
+09/30 737
+
+QuickBrown$12
+Reddynarendra7779
+
+CHARLAPALLI - CHZ 
+NAGARSOL - NSL 
+
+భోగి పండుగ శుభాకాంక్షలు – 2026
+
+భోగి మంటలతో గతంలోని సమస్యలు తొలగిపోయి,
+రాష్ట్రానికి, దేశానికి
+శాంతి, సమృద్ధి, అభివృద్ధి కలగాలని ఆకాంక్షిస్తున్నాను.
+
+ప్రజలందరికీ సుఖసంతోషాలు,
+రైతులకు మంచి దిగుబడులు కలగాలని కోరుకుంటూ
+భోగి పండుగ శుభాకాంక్షలు
+
+— పోలిరెడ్డి శ్రీనివాసులు రెడ్డి
