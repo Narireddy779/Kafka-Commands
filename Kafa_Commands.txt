@@ -92,23 +92,9 @@ docker exec -it kafka_service /opt/kafka/bin/kafka-console-consumer.sh ^
 
 docker exec -i kafka_service /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 --topic docker-topic < "C:\Users\varan\Downloads\order_service.csv"
 
-5372060008481114
-09/30 737
-
-QuickBrown$12
-Reddynarendra7779
-
-CHARLAPALLI - CHZ 
-NAGARSOL - NSL 
-
-భోగి పండుగ శుభాకాంక్షలు – 2026
-
-భోగి మంటలతో గతంలోని సమస్యలు తొలగిపోయి,
-రాష్ట్రానికి, దేశానికి
-శాంతి, సమృద్ధి, అభివృద్ధి కలగాలని ఆకాంక్షిస్తున్నాను.
-
-ప్రజలందరికీ సుఖసంతోషాలు,
-రైతులకు మంచి దిగుబడులు కలగాలని కోరుకుంటూ
-భోగి పండుగ శుభాకాంక్షలు
-
-— పోలిరెడ్డి శ్రీనివాసులు రెడ్డి
+key separator:
+docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh ^
+More? --bootstrap-server localhost:9092 ^
+More? --topic uber-service ^
+More? --property "parse.key=true" ^
+More? --property "key.separator=:"
